@@ -1,0 +1,30 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-12">
+      <app-passenger-count
+      [totalCheckInArr]="checkInArr.length"
+      [totalPsssengerArr]="getAllPassengers.length"
+      ></app-passenger-count>
+      <div class="card">
+        <div class="card-body">
+          <ul class="list-group">
+            <li
+              class="list-group-item"
+              *ngFor="let passenger of getAllPassengers"
+            >
+              {{ passenger.fullname }}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <app-passenger-card
+      *ngFor="let passenger of getAllPassengers ; trackBy trackByFun"
+      [passObj]="passenger"
+      (emitREmoveFlag)="getRemoveFlag($event)"
+      ></app-passenger-card>
+      <ng-container *ngIf="getAllPassengers.length === 0">
+        <p class="alert alert-info">NO PASSENGER IN DATABASE...!</p>
+      </ng-container>
+    </div>
+  </div>
+</div>

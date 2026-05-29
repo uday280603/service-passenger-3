@@ -1,0 +1,28 @@
+
+
+.fullnameControl  :disabled{
+    background-color: transparent;
+    opacity: 1;
+    border-color: transparent;
+    
+}
+
+.fullnameControl{
+    position: relative;
+}
+.fullnameControl::after{
+    content: '';
+    width: 15px;
+    height: 15px;
+    background-color: red;
+    position: absolute;
+    top: 11px;
+    left : -7px;
+    border-radius: 50%;
+    }
+
+
+.fullnameControl.checkedIn::after{
+    background-color: green;
+
+}
